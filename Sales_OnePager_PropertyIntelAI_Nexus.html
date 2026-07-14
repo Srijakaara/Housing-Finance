@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kaara — AI-Powered Housing Finance &amp; Property Intelligence</title>
+<style>
+  :root {
+    --paper: #f6f4f0;
+    --paper-raised: #ffffff;
+    --ink: #201d1a;
+    --ink-secondary: #4a443e;
+    --ink-muted: #8a8178;
+    --rule: #ddd6cc;
+    --rule-strong: #c7bdae;
+    --red: #b8291f;
+    --red-ink: #7c1c15;
+    --red-100: #f7e6e3;
+    --navy: #1c2740;
+    --teal: #2f6f62;
+    --teal-100: #e6efec;
+    --amber: #a3651b;
+    --amber-100: #f6ecdd;
+    --close-bg: #1c2740;
+    --close-bg-raised: #29365a;
+    --close-fg: #f3efe8;
+    --close-fg-muted: #b9c2d6;
+    --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", "Georgia", serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: "Courier New", ui-monospace, Menlo, monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #17140f;
+      --paper-raised: #201c16;
+      --ink: #f3efe8;
+      --ink-secondary: #cbc2b6;
+      --ink-muted: #948b7e;
+      --rule: #362f26;
+      --rule-strong: #4a4033;
+      --red: #e05b4f;
+      --red-ink: #f0918a;
+      --red-100: #3a1e1a;
+      --navy: #aab7d6;
+      --teal: #6fb3a1;
+      --teal-100: #1c2f2a;
+      --amber: #d99a4f;
+      --amber-100: #362a15;
+      --close-bg: #262110;
+      --close-bg-raised: #342c17;
+      --close-fg: #f3efe8;
+      --close-fg-muted: #b7ac9b;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #17140f;
+    --paper-raised: #201c16;
+    --ink: #f3efe8;
+    --ink-secondary: #cbc2b6;
+    --ink-muted: #948b7e;
+    --rule: #362f26;
+    --rule-strong: #4a4033;
+    --red: #e05b4f;
+    --red-ink: #f0918a;
+    --red-100: #3a1e1a;
+    --navy: #aab7d6;
+    --teal: #6fb3a1;
+    --teal-100: #1c2f2a;
+    --amber: #d99a4f;
+    --amber-100: #362a15;
+    --close-bg: #262110;
+    --close-bg-raised: #342c17;
+    --close-fg: #f3efe8;
+    --close-fg-muted: #b7ac9b;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+  }
+  body {
+    padding: 0 0 64px;
+  }
+
+  .sheet {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 56px 48px 0;
+  }
+
+  /* ---------- Masthead ---------- */
+  .masthead {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 14px;
+    margin-bottom: 40px;
+  }
+  .masthead .brand {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+  }
+  .masthead .brand span { color: var(--red); }
+  .masthead .tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  /* ---------- Hero ---------- */
+  .hero { margin-bottom: 48px; }
+  .eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--red);
+    font-weight: 600;
+    margin: 0 0 14px;
+  }
+  h1.hero-line {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(2rem, 4.4vw, 2.9rem);
+    line-height: 1.14;
+    letter-spacing: -0.01em;
+    margin: 0 0 20px;
+    text-wrap: balance;
+    max-width: 15ch;
+  }
+  .hero-lede {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--ink-secondary);
+    max-width: 62ch;
+    margin: 0;
+  }
+  .hero-lede strong { color: var(--ink); font-weight: 600; }
+
+  /* ---------- Problem strip ---------- */
+  .problem {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 48px;
+  }
+  .problem .cell {
+    padding: 20px 20px 22px;
+    border-right: 1px solid var(--rule);
+  }
+  .problem .cell:last-child { border-right: none; }
+  .problem .num {
+    font-family: var(--font-serif);
+    font-size: 1.7rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--red-ink);
+    display: block;
+    margin-bottom: 6px;
+  }
+  .problem .label {
+    font-size: 0.82rem;
+    line-height: 1.4;
+    color: var(--ink-secondary);
+  }
+
+  /* ---------- Section heading ---------- */
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin: 0 0 22px;
+  }
+  .section-head .idx {
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--ink-muted);
+    font-size: 0.95rem;
+  }
+  .section-head h2 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: 1.3rem;
+    margin: 0;
+    letter-spacing: -0.005em;
+  }
+  section { margin-bottom: 48px; }
+
+  /* ---------- Pillars ---------- */
+  .pillars {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr 1fr 1.1fr;
+    gap: 0;
+    border-top: 1px solid var(--ink);
+  }
+  .pillar {
+    padding: 18px 18px 0 0;
+    border-right: 1px solid var(--rule);
+  }
+  .pillar:last-child { border-right: none; padding-right: 0; }
+  .pillar h3 {
+    font-family: var(--font-serif);
+    font-size: 1.02rem;
+    font-weight: 600;
+    margin: 0 0 8px;
+    color: var(--ink);
+  }
+  .pillar p {
+    font-size: 0.83rem;
+    line-height: 1.55;
+    color: var(--ink-secondary);
+    margin: 0;
+  }
+  .pillar .glyph {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.72rem;
+    color: var(--teal);
+    letter-spacing: 0.03em;
+    display: block;
+    margin-bottom: 10px;
+  }
+  .memory-note {
+    margin-top: 20px;
+    padding: 14px 18px;
+    background: var(--teal-100);
+    border-left: 3px solid var(--teal);
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--ink-secondary);
+  }
+  .memory-note strong { color: var(--ink); }
+
+  /* ---------- Ledger table ---------- */
+  table.ledger {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+  table.ledger caption {
+    text-align: left;
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  table.ledger th {
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+    padding: 0 12px 10px 0;
+    border-bottom: 1px solid var(--ink);
+  }
+  table.ledger th.num, table.ledger td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  table.ledger td {
+    padding: 12px 12px 12px 0;
+    border-bottom: 1px solid var(--rule);
+    color: var(--ink-secondary);
+    vertical-align: baseline;
+  }
+  table.ledger tr td:first-child { color: var(--ink); font-weight: 500; }
+  table.ledger tr:last-child td { border-bottom: none; }
+  .arrow { color: var(--ink-muted); padding: 0 6px; }
+  .target-poc { color: var(--red-ink); font-weight: 600; }
+  .target-y1 { color: var(--teal); font-weight: 600; }
+  .table-wrap { overflow-x: auto; }
+
+  /* ---------- Trust strip ---------- */
+  .trust {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .trust .item {
+    border-top: 2px solid var(--navy);
+    padding-top: 12px;
+  }
+  .trust .item h4 {
+    font-size: 0.86rem;
+    font-weight: 600;
+    margin: 0 0 6px;
+    color: var(--ink);
+  }
+  .trust .item p {
+    font-size: 0.8rem;
+    line-height: 1.55;
+    color: var(--ink-secondary);
+    margin: 0;
+  }
+
+  /* ---------- Timeline ---------- */
+  .timeline {
+    display: flex;
+    align-items: stretch;
+    border: 1px solid var(--rule);
+  }
+  .timeline .phase {
+    flex: 1;
+    padding: 16px 16px 18px;
+    border-right: 1px solid var(--rule);
+  }
+  .timeline .phase:last-child { border-right: none; }
+  .timeline .phase.pilot { background: var(--red-100); }
+  .timeline .phase.prod { background: var(--paper-raised); }
+  .timeline .phase .weeks {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--ink-muted);
+    display: block;
+    margin-bottom: 6px;
+  }
+  .timeline .phase h4 {
+    font-size: 0.88rem;
+    margin: 0 0 6px;
+    color: var(--ink);
+  }
+  .timeline .phase p {
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: var(--ink-secondary);
+    margin: 0;
+  }
+
+  /* ---------- Commercials / CTA ---------- */
+  .close {
+    background: var(--close-bg);
+    color: var(--close-fg);
+    margin: 0 -48px;
+    padding: 40px 48px 44px;
+  }
+  .close .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 28px;
+    margin-bottom: 28px;
+  }
+  .close .figure .amt {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    display: block;
+    margin-bottom: 4px;
+    font-variant-numeric: tabular-nums;
+  }
+  .close .figure .cap {
+    font-size: 0.76rem;
+    color: var(--close-fg-muted);
+    line-height: 1.4;
+  }
+  .close .cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    border-top: 1px solid var(--close-bg-raised);
+    padding-top: 24px;
+  }
+  .close .cta p {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    margin: 0;
+    max-width: 34ch;
+    text-wrap: balance;
+  }
+  .close .cta .btn {
+    background: var(--red);
+    color: #fff;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 0.88rem;
+    padding: 12px 22px;
+    border-radius: 3px;
+    white-space: nowrap;
+    display: inline-block;
+  }
+  .close .foot {
+    margin-top: 22px;
+    font-size: 0.72rem;
+    color: var(--close-fg-muted);
+  }
+
+  @media (max-width: 720px) {
+    .sheet { padding: 32px 20px 0; }
+    .problem { grid-template-columns: repeat(2, 1fr); }
+    .problem .cell:nth-child(2) { border-right: none; }
+    .pillars { grid-template-columns: 1fr 1fr; }
+    .pillar { border-right: none; padding-right: 18px; border-bottom: 1px solid var(--rule); padding-bottom: 18px; margin-bottom: 4px;}
+    .trust { grid-template-columns: 1fr; }
+    .timeline { flex-direction: column; }
+    .timeline .phase { border-right: none; border-bottom: 1px solid var(--rule); }
+    .close { margin: 0 -20px; padding: 32px 20px 36px; }
+    .close .grid { grid-template-columns: 1fr; gap: 20px; }
+  }
+
+  @media print {
+    body { padding: 0; }
+    .close { background: var(--close-bg) !important; color: var(--close-fg) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <div class="masthead">
+    <div class="brand"><span>Kaara</span> · AI Use Case Build Factory</div>
+    <div class="tag">Prepared for Nexus Commercial Finance</div>
+  </div>
+
+  <div class="hero">
+    <p class="eyebrow">Housing Finance &amp; Property Intelligence</p>
+    <h1 class="hero-line">Property intelligence that gets sharper with every loan you write.</h1>
+    <p class="hero-lede">
+      One AI system values the property, reads the title, checks the documents for forgery, and remembers
+      what it learned about the neighbourhood — so your team spends its time on judgment calls, not paperwork,
+      and <strong>every decision stays explainable and replayable</strong> for as long as you need it.
+    </p>
+  </div>
+
+  <div class="problem">
+    <div class="cell">
+      <span class="num">₹1,400 Cr</span>
+      <span class="label">funded in home loans a year — and growing faster than manual review can keep pace with</span>
+    </div>
+    <div class="cell">
+      <span class="num">12–18%</span>
+      <span class="label">swing between valuers pricing the very same property</span>
+    </div>
+    <div class="cell">
+      <span class="num">2×</span>
+      <span class="label">rise in property-document fraud attempts over the last 18 months</span>
+    </div>
+    <div class="cell">
+      <span class="num">18 days</span>
+      <span class="label">from application to disbursal, most of it spent waiting on manual checks</span>
+    </div>
+  </div>
+
+  <section>
+    <div class="section-head">
+      <span class="idx">I.</span>
+      <h2>Four ways of seeing one property</h2>
+    </div>
+    <div class="pillars">
+      <div class="pillar">
+        <span class="glyph">Valuation</span>
+        <h3>Micro-market AVM</h3>
+        <p>Prices a property against registry filings, recent sales on the same street, and satellite imagery of the actual plot — not a citywide average that hides the difference between one block and the next.</p>
+      </div>
+      <div class="pillar">
+        <span class="glyph">Title</span>
+        <h3>Ownership &amp; Encumbrance Reader</h3>
+        <p>Reconstructs the chain of ownership straight out of the title documents and surfaces gaps, unresolved liens, or anything that doesn't line up before a human ever opens the file.</p>
+      </div>
+      <div class="pillar">
+        <span class="glyph">Fraud</span>
+        <h3>Forgery Detection</h3>
+        <p>Cross-checks sale deeds, encumbrance certificates and tax receipts for the fingerprints of tampering — stamp irregularities, signature drift, altered metadata.</p>
+      </div>
+      <div class="pillar">
+        <span class="glyph">Memory</span>
+        <h3>Neighbourhood Memory</h3>
+        <p>Every valuation and every title review resolved in a locality is kept — so the hundredth case in that neighbourhood is judged with sharper local context than the first.</p>
+      </div>
+    </div>
+    <p class="memory-note">
+      <strong>Why this compounds:</strong> the four aren't separate tools bolted together — every closed case feeds
+      the same memory layer, so accuracy in a given micro-market keeps improving with volume instead of staying flat.
+    </p>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="idx">II.</span>
+      <h2>What moves, and by when</h2>
+    </div>
+    <div class="table-wrap">
+      <table class="ledger">
+        <caption>Committed pilot outcomes, with the enterprise trajectory that follows</caption>
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th class="num">Where you are</th>
+            <th class="num">10-week pilot</th>
+            <th class="num">Year 1, full scale</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Valuation spread across valuers</td>
+            <td class="num">15% avg</td>
+            <td class="num target-poc">5%</td>
+            <td class="num target-y1">≤2%</td>
+          </tr>
+          <tr>
+            <td>Title-review turnaround</td>
+            <td class="num">8 days</td>
+            <td class="num target-poc">2 days</td>
+            <td class="num target-y1">≤8 hrs</td>
+          </tr>
+          <tr>
+            <td>Forgery catch-rate</td>
+            <td class="num">baseline</td>
+            <td class="num target-poc">+45%</td>
+            <td class="num target-y1">+85%</td>
+          </tr>
+          <tr>
+            <td>Application-to-disbursal cycle</td>
+            <td class="num">18 days</td>
+            <td class="num target-poc">7 days</td>
+            <td class="num target-y1">≤3 days</td>
+          </tr>
+          <tr>
+            <td>Bad-loan rate in the HFC book</td>
+            <td class="num">baseline</td>
+            <td class="num target-poc">−20 bps</td>
+            <td class="num target-y1">−60 bps</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="idx">III.</span>
+      <h2>Built to be trusted, not just fast</h2>
+    </div>
+    <div class="trust">
+      <div class="item">
+        <h4>A person always decides</h4>
+        <p>The system proposes; your officers approve, reject, or escalate. Anything high-value, low-confidence, or unusual is routed to a person automatically — never quietly auto-approved.</p>
+      </div>
+      <div class="item">
+        <h4>Every case, replayable</h4>
+        <p>Every recommendation carries a confidence score, its reasoning, and the exact model version behind it — reconstructable in full, on demand, for any regulator or internal audit.</p>
+      </div>
+      <div class="item">
+        <h4>Your data stays yours</h4>
+        <p>Runs inside your own infrastructure. Nothing leaves your environment, identifiers are tokenised on the way in, and every access is logged to a tamper-evident record.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="idx">IV.</span>
+      <h2>From first case to full rollout</h2>
+    </div>
+    <div class="timeline">
+      <div class="phase pilot">
+        <span class="weeks">WEEK 1 – 10</span>
+        <h4>Pilot, on a bounded slice</h4>
+        <p>Live on a representative footprint, proving the numbers above on real cases before anything scales.</p>
+      </div>
+      <div class="phase prod">
+        <span class="weeks">WEEK 11 – 24</span>
+        <h4>Enterprise rollout</h4>
+        <p>Hardened, scaled to the full branch network, and handed to a run-state team with published SLAs.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="close">
+    <div class="grid">
+      <div class="figure">
+        <span class="amt">₹48–60 L</span>
+        <span class="cap">Fixed pilot investment, success-fee weighted to the results above</span>
+      </div>
+      <div class="figure">
+        <span class="amt">₹2.6–3.6 Cr</span>
+        <span class="cap">Year 1 platform commercial, once you scale past the pilot</span>
+      </div>
+      <div class="figure">
+        <span class="amt">₹30–55 Cr</span>
+        <span class="cap">Expected annual value — faster disbursal, lower risk cost</span>
+      </div>
+    </div>
+    <div class="cta">
+      <p>Ten weeks to see it working on your own loan book.</p>
+      <span class="btn">Book the pilot</span>
+    </div>
+    <p class="foot">Kaara AI Use Case Build Factory — prepared for Nexus Commercial Finance. Figures reflect a representative pilot footprint; final scope confirmed at kickoff.</p>
+  </div>
+
+</div>
+</body>
+</html>

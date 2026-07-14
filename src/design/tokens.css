@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------
+   Brand ramp — single-hue indigo (navy-950 → navy-50), darkest to lightest.
+   Accent/CTA reuses this same indigo family (no separate "orange" hue).
+--------------------------------------------------------------------- */
+:root {
+  /* Exact Tailwind indigo ramp, as used in production at amlcompliance.kaara.ai */
+  --navy-950: #1e1b4b;
+  --navy-900: #312e81;
+  --navy-800: #3730a3;
+  --navy-700: #4338ca;
+  --navy-600: #4f46e5;
+  --navy-500: #6366f1;
+  --navy-400: #818cf8;
+  --navy-300: #a5b4fc;
+  --navy-200: #c7d2fe;
+  --navy-100: #e0e7ff;
+  --navy-50: #eef2ff;
+
+  /* Semantic status — matches production exactly */
+  --success: #0ca30c;
+  --success-100: #e6f6e6;
+  --warning: #a06400;
+  --warning-100: #f5f0e5;
+  --danger: #f43f5e;
+  --danger-100: #fef1f2;
+
+  /* Chart categorical (validated: dataviz skill, light surface) */
+  --chart-blue: #2a78d6;
+  --chart-teal: #1baf7a;
+  --chart-amber: #eda100;
+  --chart-green: #008300;
+  --chart-purple: #4a3aa7;
+  --chart-red: #e34948;
+
+  /* Surfaces / ink — light (matches production) */
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-sunken: #f9fafb;
+  --ink: #111827;
+  --ink-secondary: #374151;
+  --ink-muted: #6b7280;
+  --border: #e5e7eb;
+  --border-strong: #d1d5db;
+  --brand: var(--navy-600);
+  --brand-hover: var(--navy-700);
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root[data-theme="dark"] {
+  --success: #22c55e;
+  --success-100: #0ca30c26;
+  --warning: #d99a1f;
+  --warning-100: #a0640026;
+  --danger: #fb7185;
+  --danger-100: #f43f5e26;
+
+  --chart-blue: #3987e5;
+  --chart-teal: #199e70;
+  --chart-amber: #c98500;
+  --chart-green: #22a522;
+  --chart-purple: #9085e9;
+  --chart-red: #e66767;
+
+  --surface: var(--navy-950);
+  --surface-raised: var(--navy-900);
+  --surface-sunken: var(--navy-900);
+  --ink: #ffffff;
+  --ink-secondary: #d1d5db;
+  --ink-muted: #9ca3af;
+  --border: var(--navy-800);
+  --border-strong: var(--navy-700);
+  --brand: var(--navy-400);
+  --brand-hover: var(--navy-300);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --success: #22c55e;
+    --success-100: #0ca30c26;
+    --warning: #d99a1f;
+    --warning-100: #a0640026;
+    --danger: #fb7185;
+    --danger-100: #f43f5e26;
+
+    --chart-blue: #3987e5;
+    --chart-teal: #199e70;
+    --chart-amber: #c98500;
+    --chart-green: #22a522;
+    --chart-purple: #9085e9;
+    --chart-red: #e66767;
+
+    --surface: var(--navy-950);
+    --surface-raised: var(--navy-900);
+    --surface-sunken: var(--navy-900);
+    --ink: #ffffff;
+    --ink-secondary: #d1d5db;
+    --ink-muted: #9ca3af;
+    --border: var(--navy-800);
+    --border-strong: var(--navy-700);
+    --brand: var(--navy-400);
+    --brand-hover: var(--navy-300);
+  }
+}
+
+@theme inline {
+  --color-navy-950: var(--navy-950);
+  --color-navy-900: var(--navy-900);
+  --color-navy-800: var(--navy-800);
+  --color-navy-700: var(--navy-700);
+  --color-navy-600: var(--navy-600);
+  --color-navy-500: var(--navy-500);
+  --color-navy-400: var(--navy-400);
+  --color-navy-300: var(--navy-300);
+  --color-navy-200: var(--navy-200);
+  --color-navy-100: var(--navy-100);
+  --color-navy-50: var(--navy-50);
+
+  --color-success: var(--success);
+  --color-success-100: var(--success-100);
+  --color-warning: var(--warning);
+  --color-warning-100: var(--warning-100);
+  --color-danger: var(--danger);
+  --color-danger-100: var(--danger-100);
+
+  --color-chart-blue: var(--chart-blue);
+  --color-chart-teal: var(--chart-teal);
+  --color-chart-amber: var(--chart-amber);
+  --color-chart-green: var(--chart-green);
+  --color-chart-purple: var(--chart-purple);
+  --color-chart-red: var(--chart-red);
+
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-ink: var(--ink);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+body {
+  background: var(--surface-sunken);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+.font-mono-nums {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--navy-500);
+  outline-offset: 2px;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slide-in-from-right {
+  from { transform: translateX(16px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+.animate-in { animation-duration: 180ms; animation-timing-function: ease-out; animation-fill-mode: both; }
+.fade-in { animation-name: fade-in; }
+.slide-in-from-right-4 { animation-name: slide-in-from-right; }
+
+@keyframes kpi-flash {
+  0%, 100% { box-shadow: 0 0 0 0 transparent; border-color: var(--border); }
+  15%, 55% { box-shadow: 0 0 0 4px var(--navy-100); border-color: var(--navy-400); }
+  35% { box-shadow: 0 0 0 2px var(--navy-100); border-color: var(--navy-300); }
+}
+.animate-kpi-flash { animation: kpi-flash 1.4s ease-in-out 2; }
