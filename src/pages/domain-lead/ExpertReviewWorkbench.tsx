@@ -33,6 +33,12 @@ export function ExpertReviewWorkbench() {
 
   const requiresLegalSignOff = app.title.redFlags.length > 0;
 
+  const safetyGateReasons: string[] = [
+    ...(app.requestedLtv > 78 ? [`LTV ${app.requestedLtv}% exceeds the 78% safety-gate limit`] : []),
+    ...(app.forgery.riskScore > 0.55 ? [`Forgery risk score ${app.forgery.riskScore.toFixed(2)} exceeds the 0.55 threshold`] : []),
+    ...(Math.abs(app.avm.variancePct) > 12 ? [`Valuation variance ${app.avm.variancePct}% exceeds the 12% tolerance`] : []),
+  ];
+
   function act(action: Parameters<typeof recordDecision>[0]["action"], reasonCode?: string, note?: string) {
     recordDecision({ applicationId: app!.id, actor: persona, action, overrideReasonCode: reasonCode, overrideNote: note });
     toast(action === "final_decision" ? "Final decision recorded" : "Case rejected", {
@@ -76,7 +82,19 @@ export function ExpertReviewWorkbench() {
               )}
             </div>
           ) : (
-            <p className="text-xs text-ink-muted">No first-line decision on record; case escalated directly by safety gate.</p>
+            <div>
+              <p className="text-xs text-ink-muted">No first-line decision on record; case escalated directly by safety gate.</p>
+              {safetyGateReasons.length > 0 && (
+                <ul className="mt-1.5 space-y-0.5 text-xs text-ink-secondary">
+                  {safetyGateReasons.map((r) => (
+                    <li key={r} className="flex items-start gap-1.5">
+                      <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-warning" />
+                      {r}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
           )}
 
           {requiresLegalSignOff && (
@@ -102,7 +120,7 @@ export function ExpertReviewWorkbench() {
             </CardContent>
           </Card>
 
-          <ExplainabilityPanel app={app} />
+          <ExplainabilityPanel app={app} showAiRecommendation={false} />
 
           <Card>
             <CardHeader>

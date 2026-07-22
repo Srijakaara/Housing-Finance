@@ -27,10 +27,10 @@ export function OperationalQueue() {
   const applications = useDecisionStore((s) => s.applications);
   const decisions = useDecisionStore((s) => s.decisions);
 
-  const initialStatus = (searchParams.get("status") as QueueFilter) || "pending";
+  const initialStatus = (searchParams.get("status") as QueueFilter) || "all";
   const initialPriority = searchParams.get("priority") as LoanApplication["priority"] | null;
 
-  const [filter, setFilter] = useState<QueueFilter>(FILTERS.some((f) => f.value === initialStatus) ? initialStatus : "pending");
+  const [filter, setFilter] = useState<QueueFilter>(FILTERS.some((f) => f.value === initialStatus) ? initialStatus : "all");
   const [priorityFilter, setPriorityFilter] = useState<LoanApplication["priority"] | null>(initialPriority);
 
   function selectFilter(f: QueueFilter) {

@@ -15,14 +15,15 @@ export function RecentlyCompletedTable({ applications }: { applications: LoanApp
   }, [applications]);
 
   return (
-    <Card className="overflow-x-auto">
+    <Card>
       <CardHeader>
         <CardTitle>Recently Completed Cases</CardTitle>
         <p className="text-xs text-ink-muted">
           Approved, Auto Approved &amp; Rejected — tagged by AI vs. manual completion and time to complete.
         </p>
       </CardHeader>
-      <table className="w-full text-left text-sm">
+      <div className="overflow-x-auto">
+      <table className="w-full min-w-160 text-left text-sm">
         <thead>
           <tr className="border-b border-border text-xs uppercase tracking-wide text-ink-muted">
             <th className="px-4 py-3 font-medium">Borrower</th>
@@ -68,6 +69,7 @@ export function RecentlyCompletedTable({ applications }: { applications: LoanApp
           )}
         </tbody>
       </table>
+      </div>
     </Card>
   );
 }

@@ -3,6 +3,7 @@ import { ArrowLeft, FileClock, Fingerprint, Lock } from "lucide-react";
 import { useDecisionStore } from "@/store/decisionStore";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/Card";
 import { ConfidenceBadge } from "@/components/ui/ConfidenceBadge";
+import { StatusBadge } from "@/components/ui/StatusBadge";
 import { Chip } from "@/components/ui/Chip";
 import { CaseEvidence } from "@/components/workbench/CaseEvidence";
 import { CaseTimeline } from "@/components/workbench/CaseTimeline";
@@ -60,6 +61,10 @@ export function ReplayPage() {
           <div>
             <p className="text-xs text-ink-muted">Timestamp</p>
             <p className="text-sm font-semibold text-ink">{new Date(decision.timestamp).toLocaleString()}</p>
+          </div>
+          <div>
+            <p className="text-xs text-ink-muted">Case status</p>
+            <StatusBadge status={app.status} />
           </div>
         </CardContent>
       </Card>

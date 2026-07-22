@@ -13,8 +13,8 @@ export const PERSONA_LABELS: Record<Persona, string> = {
 export const PERSONA_NAMES: Record<Persona, string> = {
   operational: "Kavya Subramaniam",
   "domain-lead": "Ramesh Iyer",
-  executive: "Chief Risk Officer",
-  auditor: "Deepa Nair (Compliance)",
+  executive: "Lakshmi Krishnan",
+  auditor: "Deepa Nair",
   admin: "Platform Admin",
 };
 

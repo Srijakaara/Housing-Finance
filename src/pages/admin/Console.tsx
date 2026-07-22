@@ -210,8 +210,10 @@ export function AdminConsole() {
                 Model Release Gates
                 <Info
                   className="h-3.5 w-3.5 text-ink-muted"
-                  title="Every production promotion requires a model card, a bias report, and a rollback plan, signed off by two of the three governance tiers."
-                />
+                  aria-label="Every production promotion requires a model card, a bias report, and a rollback plan, signed off by two of the three governance tiers."
+                >
+                  <title>Every production promotion requires a model card, a bias report, and a rollback plan, signed off by two of the three governance tiers.</title>
+                </Info>
               </CardTitle>
             </CardHeader>
 
