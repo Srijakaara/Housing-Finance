@@ -3,7 +3,6 @@ import { useNavigate } from "react-router-dom";
 import { Bell, LogOut, Menu, RotateCcw, Search, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { useAuthStore, PERSONA_LABELS, PERSONA_NAMES } from "@/store/authStore";
-import { useConfigStore } from "@/store/configStore";
 import { useDecisionStore } from "@/store/decisionStore";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { toast } from "@/components/ui/Toast";
