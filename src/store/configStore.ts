@@ -7,10 +7,8 @@ interface ConfigState {
   autonomyEnvelopes: AutonomyEnvelope[];
   featureFlags: FeatureFlag[];
   platformUsers: PlatformUser[];
-  theme: "light" | "dark";
   updateEnvelope: (segment: AutonomyEnvelope["segment"], valueBand: string, patch: Partial<AutonomyEnvelope>) => void;
   toggleFlag: (key: string) => void;
-  toggleTheme: () => void;
   toggleUserStatus: (id: string) => void;
   setUserPersona: (id: string, persona: Persona) => void;
   addUser: (name: string, email: string, persona: Persona) => void;
@@ -22,7 +20,6 @@ export const useConfigStore = create<ConfigState>()(
       autonomyEnvelopes: AUTONOMY_ENVELOPES,
       featureFlags: FEATURE_FLAGS,
       platformUsers: PLATFORM_USERS,
-      theme: "light",
       updateEnvelope: (segment, valueBand, patch) =>
         set((s) => ({
           autonomyEnvelopes: s.autonomyEnvelopes.map((e) =>
@@ -33,7 +30,6 @@ export const useConfigStore = create<ConfigState>()(
         set((s) => ({
           featureFlags: s.featureFlags.map((f) => (f.key === key ? { ...f, enabled: !f.enabled } : f)),
         })),
-      toggleTheme: () => set((s) => ({ theme: s.theme === "light" ? "dark" : "light" })),
       toggleUserStatus: (id) =>
         set((s) => ({
           platformUsers: s.platformUsers.map((u) =>

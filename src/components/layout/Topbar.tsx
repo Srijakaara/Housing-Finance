@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Bell, LogOut, Menu, Moon, RotateCcw, Search, Sun, X } from "lucide-react";
+import { Bell, LogOut, Menu, RotateCcw, Search, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { useAuthStore, PERSONA_LABELS, PERSONA_NAMES } from "@/store/authStore";
 import { useConfigStore } from "@/store/configStore";
@@ -28,7 +28,6 @@ function initials(name: string) {
 export function Topbar({ onMenuClick }: { onMenuClick?: () => void }) {
   const navigate = useNavigate();
   const { persona, logout } = useAuthStore();
-  const { theme, toggleTheme } = useConfigStore();
   const applications = useDecisionStore((s) => s.applications);
   const resetDemoData = useDecisionStore((s) => s.resetDemoData);
 
@@ -179,10 +178,6 @@ export function Topbar({ onMenuClick }: { onMenuClick?: () => void }) {
           className="hidden h-9 w-9 place-items-center rounded text-ink-muted hover:bg-surface-sunken sm:grid"
         >
           <RotateCcw className="h-4 w-4" />
-        </button>
-
-        <button onClick={toggleTheme} title="Toggle theme" className="grid h-9 w-9 place-items-center rounded text-ink-muted hover:bg-surface-sunken">
-          {theme === "light" ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
         </button>
 
         <button title="Notifications" className="relative grid h-9 w-9 place-items-center rounded text-ink-muted hover:bg-surface-sunken">
